@@ -1,0 +1,16 @@
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: transparent;
+  user-select: none; -webkit-user-select: none;
+  cursor: default;
+}
+body.green { background: #00ff00; }
+#cat { width: 100%; height: 100%; display: block; overflow: visible; }
+
+#toast {
+  position: fixed; left: 50%; top: 4px; transform: translateX(-50%);
+  font: 600 11px system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #fbf8f1; background: rgba(28, 26, 25, .85); padding: 4px 10px; border-radius: 999px;
+  white-space: nowrap; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 2;
+}
+#toast.show { opacity: 1; }

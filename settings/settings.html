@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+<title>nekompanion — Ajustes</title>
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<header>
+  <h1>nekompanion <span class="stamp">ajustes</span></h1>
+  <p>Tudo o que você mudar aqui aparece no gato na hora.</p>
+</header>
+
+<section class="coat-section">
+  <h2>Pelagem</h2>
+  <div class="coat-top">
+    <svg id="preview" class="preview"></svg>
+    <div id="presets" class="swatches"></div>
+  </div>
+
+  <details>
+    <summary>Misturar as cores</summary>
+    <div id="coatPickers" class="grid"></div>
+    <button id="resetCoat">Voltar às cores da pelagem</button>
+  </details>
+
+  <div class="save-row">
+    <input id="coatName" type="text" maxlength="30" placeholder="Nome desta pelagem (ex.: Mimi)">
+    <button id="saveCoat" class="primary">Salvar pelagem</button>
+  </div>
+  <div id="saved" class="chips"></div>
+</section>
+
+<section>
+  <h2>Mão</h2>
+  <div class="field">
+    <span>O gato usa o mouse com a mão…</span>
+    <div class="seg" id="hand">
+      <button data-v="destro">Direita (destro)</button><button data-v="canhoto">Esquerda (canhoto)</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Papel e nanquim</h2>
+  <div id="gearPickers" class="grid"></div>
+  <button id="resetGear">Voltar às cores padrão</button>
+</section>
+
+<section>
+  <h2>Janela</h2>
+  <div class="field">
+    <span>Tamanho</span>
+    <div class="seg" id="size">
+      <button data-v="mini">Mini</button><button data-v="normal">Normal</button><button data-v="grande">Grande</button>
+    </div>
+  </div>
+  <label class="field">
+    <span>Opacidade <b id="opacityVal"></b></span>
+    <input id="opacity" type="range" min="0.2" max="1" step="0.05">
+  </label>
+  <label class="check"><input type="checkbox" data-k="alwaysOnTop"> Sempre por cima das outras janelas</label>
+  <label class="check"><input type="checkbox" data-k="greenScreen"> Fundo verde (para chroma key no OBS)</label>
+  <label class="check"><input type="checkbox" data-k="launchAtLogin"> Abrir junto com o computador</label>
+</section>
+
+<section>
+  <h2>Comportamento</h2>
+  <label class="field">
+    <span>Cochilar depois de <b id="sleepVal"></b> parado</span>
+    <input id="sleepAfter" type="range" min="10" max="300" step="5">
+  </label>
+  <label class="check"><input type="checkbox" data-k="privacy"> Modo privacidade — mostra só “esq.” / “dir.”, sem a tecla</label>
+  <label class="check" id="coverRow"><input type="checkbox" data-k="coverOnPassword"> Cobrir os olhos em campos de senha — as teclas não aparecem no gato</label>
+  <label class="check"><input type="checkbox" data-k="locked"> Travar — os cliques atravessam o gato</label>
+</section>
+
+<section>
+  <h2>Atalhos e dicas</h2>
+  <ul class="tips">
+    <li><kbd class="mod"></kbd><kbd>L</kbd> trava/destrava (útil em jogos)</li>
+    <li><kbd class="mod"></kbd><kbd>P</kbd> liga/desliga o modo privacidade</li>
+    <li>Arraste o gato pelo corpo ou pelo teclado para mudar de lugar</li>
+    <li>Segure o clique na cabeça dele para fazer carinho</li>
+    <li>Botão direito no gato (ou no ícone da bandeja) abre o menu; dois cliques abrem esta janela</li>
+  </ul>
+</section>
+
+<footer id="status"></footer>
+
+<script src="../shared/presets.js"></script>
+<script src="../renderer/brush.js"></script>
+<script src="../renderer/sumi-cat.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>
